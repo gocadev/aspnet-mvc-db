@@ -1,0 +1,90 @@
+﻿@model gradnjapro.Models.ObjekatViewModels.ObjekatZaliheViews
+
+@{
+    ViewData["Title"] = "Dodavanje zaliha u objektima";
+}
+
+<br />
+
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div>
+    <div class="col">
+        <div class="col-auto">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="ObjekatView.Id" class="control-label"></label>
+                    <select asp-for="ObjekatView.Id" class="form-control" asp-items="ViewBag.ObjekatId"></select>
+                </div>
+                <div class="form-group col-mb">
+                    <label asp-for="ObjekatView.Tip" class="control-label"></label>
+                    <input asp-for="ObjekatView.Tip" class="form-control" />
+                    <span asp-validation-for="ObjekatView.Tip" class="text-danger"></span>
+                </div>
+                <div class="form-group col-mb">
+                    <label asp-for="ObjekatView.VrstaCene" class="control-label"></label>
+                    <input asp-for="ObjekatView.VrstaCene" class="form-control" />
+                    <span asp-validation-for="ObjekatView.VrstaCene" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+
+                <hr />
+                <div class="form-row">
+                    <table class="table table-bordered" role="grid">
+                        <thead class="thead-custom">
+                            <tr>
+                                <th class="col-md-3">
+                                    <label asp-for="@Model.ZaliheView[0].Zalihe.Naziv" class="control-label"></label>
+                                </th>
+                                <th class="col-md-2">
+                                    <label asp-for="@Model.ZaliheView[0].Zalihe.Marka" class="control-label"></label>
+                                </th>
+                                <th class="col-md-3">
+                                    <label asp-for="@Model.ZaliheView[0].Kolicina" class="control-label"></label>
+                                </th>
+                                <th class="col-md-2">
+                                    <label asp-for="@Model.ZaliheView[0].Cena" class="control-label"></label>
+                                </th>
+
+                                <th class="col-md-2">
+
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < 10; i++)
+                            {
+
+                                <tr class="form-row">
+                                    <td class="col-md-3">
+                                        <select asp-for="@Model.ZaliheView[i].ZaliheId" class="form-control" id="tip" asp-items="ViewBag.ZaliheId"></select>
+                                    </td>
+                                    <td class="col-md-2">
+                                        <i asp-for="@Model.ZaliheView[i].Marka" class="form-control" id="tip" asp-items="ViewBag.GrupaZalihaId"></i>
+                                    </td>
+                                    <td class="col-md-3">
+                                        <input asp-for="@Model.ZaliheView[i].Kolicina" class="form-control" />
+                                        <span asp-validation-for="@Model.ZaliheView[i].Kolicina" class="text-danger"></span>
+                                    </td>
+                                    <td class="col-md-2">
+                                        <input asp-for="@Model.ZaliheView[i].Cena" class="form-control" />
+                                        <span asp-validation-for="@Model.ZaliheView[i].Cena" class="text-danger"></span>
+                                    </td>
+                                    <td></td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿@model gradnjapro.Models.Objekat
+
+@{
+    ViewData["Title"] = "Delete";
+}
+<br />
+<h3>Brisanje objekata skladištenja</h3>
+
+<h4>da li ste sigurni da želite da obrišete podatak?</h4>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Naziv)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Naziv)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Tip)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Tip)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Opis)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Opis)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Adresa)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Adresa)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.VrstaCene)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.VrstaCene)
+        </dd>
+    </dl>
+</div>
+<div>    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak objekata skladištenja</a>
+    </form>
+</div>

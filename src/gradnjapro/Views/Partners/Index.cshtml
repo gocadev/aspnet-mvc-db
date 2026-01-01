@@ -1,0 +1,74 @@
+﻿@model IEnumerable<gradnjapro.Models.Partner>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<br />
+<h4>Spisak partnera</h4>
+<hr />
+<div>
+    <p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Dodavanje novog partnera</a>
+    </p>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdcol-2">
+                    @Html.DisplayNameFor(model => model.Naziv)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.Tip)
+                </th>
+                <th class="tdcol-2">
+                    @Html.DisplayNameFor(model => model.Adresa)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.PIB)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.TekuciRacun)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.MB)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.Napomena)
+                </th>
+                <th class="tdcol-3"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="tdcol-2">
+                        @Html.DisplayFor(modelItem => item.Naziv)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.Tip)
+                    </td>
+                    <td class="tdcol-2">
+                        @Html.DisplayFor(modelItem => item.Adresa)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.PIB)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.TekuciRacun)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.MB)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.Napomena)
+                    </td>
+                    <td class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

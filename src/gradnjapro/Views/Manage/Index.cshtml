@@ -1,0 +1,32 @@
+﻿@model IndexViewModel
+
+@{
+    ViewData["Title"] = "Upravljanje nalogom";
+}
+
+<h4>@ViewData["Title"].</h4>
+<p class="text-success">@ViewData["StatusMessage"]</p>
+
+<div>
+    <h4>Izmena podešavanja naloga</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Lozinka:</dt>
+        <dd>
+            @if (Model.HasPassword)
+            {
+                <a asp-controller="Manage" asp-action="ChangePassword" class="btn-bracketed">Ažuriraj</a>
+            }
+            else
+            {
+                <a asp-controller="Manage" asp-action="SetPassword" class="btn-bracketed">Dodaj</a>
+            }
+        </dd>
+        <dt>Promena podataka korisnika:</dt>
+        <dd>
+            <p>Adreesa, telefon:</p>
+            @Model.Logins.Count <a asp-controller="Manage" asp-action="ManageLogins" class="btn-bracketed">Izmena</a>
+        </dd>
+
+    </dl>
+</div>

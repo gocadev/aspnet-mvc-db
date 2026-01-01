@@ -1,0 +1,130 @@
+﻿@model gradnjapro.Models.ReportViewModels.OtpremaKupcima.OtpremaKupciView
+
+@{
+    ViewData["Title"] = "Potražnja i isporuka za naručioca";
+}
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<h5>@ViewBag.PartnerId</h5>
+<br />
+<div id="idprint" class="col page">
+    <h5>Potražnja</h5>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.PotraznjaKolicina.First().DateDoc)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.PotraznjaKolicina.First().MaterijalNaziv)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.PotraznjaKolicina.First().Kolicina)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.PotraznjaKolicina.First().JedMere)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PotraznjaKolicina)
+            {
+                <tr>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.DateDoc)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.MaterijalNaziv)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.Kolicina)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.JedMere)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <h5>Isporuka za kupca @ViewBag.PartnerId </h5>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaKolicinaSkladista.First().DateDoc)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaKolicinaSkladista.First().MaterijalNaziv)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaKolicinaSkladista.First().Kolicina)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaKolicinaSkladista.First().JedMere)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OtpremaKolicinaSkladista)
+            {
+                <tr>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.DateDoc)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.MaterijalNaziv)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.Kolicina)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.JedMere)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <br />
+    <hr />
+    <h5>Ukupna isporučena količina zaliha</h5>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaZaliheKolicina.First().MaterijalNaziv)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaZaliheKolicina.First().Kolicina)
+                </th>
+                <th class="tdbcol-md-1">
+                    @Html.DisplayNameFor(model => model.OtpremaZaliheKolicina.First().JedMere)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OtpremaZaliheKolicina)
+            {
+                <tr>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.MaterijalNaziv)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.Kolicina)
+                    </td>
+                    <td class="tdbcol-md-1">
+                        @Html.DisplayFor(model => item.JedMere)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="btn btn-group">
+        <a asp-action="OtpremaKupci" class="btn btn-outline-secondary">Povratak na prethodnu stranu</a>
+        <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+        <a asp-action="DownloadExcelOtpremaKupciDocument" class="btn btn-outline-secondary">Excel</a>
+    </div>
+</div>

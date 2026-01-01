@@ -1,0 +1,35 @@
+@model gradnjapro.Models.AccountViewModels.UserRoleViewModel
+
+@{
+    ViewData["Title"] = "Dodavanje pravila pristupa";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<form asp-action="AddRole" enctype="multipart/form-data">
+    <div class="form-horizontal">
+
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="@Model.UserId" />
+        <input type="hidden" asp-for="@Model.RoleViewModel.Id" />
+        <div class="form-group">
+            <label for="RoleName" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                Izaberi dozvolu: @Html.DropDownList("RoleName", null, "", new { @class = "form - control" })
+                <span asp-validation-for="@Model.RoleViewModel.RoleName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Dodaj dozvolu pristupa korisniku" class="btn btn-outline-secondary" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+</div>
+

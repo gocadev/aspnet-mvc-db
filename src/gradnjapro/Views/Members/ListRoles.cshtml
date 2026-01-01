@@ -1,0 +1,43 @@
+@model gradnjapro.Models.AccountViewModels.UserRolesViewModel
+
+@{
+    ViewData["Title"] = "Spisak dozvola/pravila pristupa";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+    <form asp-action="ListRoles" asp-controller="Members" enctype="multipart/form-data">
+        <p>
+            <input type="hidden" asp-for="UserId" />
+        </p>
+        <p>
+            Korisnik: <input type="text" asp-for="UserName" class="form-control" />
+        </p>
+        <p>
+            <a asp-action="AddRole" asp-route-id="@Model.UserId" class="btn btn-outline-secondary">Dodaj pravilo pristupa za korisnika</a>
+        </p>
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th>
+                        Pravilo pristupa
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.RolesViewModel)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.RoleName)
+                        </td>
+                        <td>
+                            <a asp-action="DeleteRole" asp-route-id="@Model.UserId" asp-route-role="@item.Id" class="btn btn-outline-secondary">Brisanje pravila pristupa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </form>

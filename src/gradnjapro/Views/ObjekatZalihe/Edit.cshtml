@@ -1,0 +1,100 @@
+﻿@model gradnjapro.Models.ObjekatViewModels.ObjekatZaliheViews
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<br />
+<h4>Izmena stanja zaliha u objektu <span class="font-weight-bold">@Model.ObjekatView.Naziv</span></h4>
+<hr />
+<div>
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="ObjekatView.Id" />
+        <div class="form-row">
+            <div class="form-col-3">
+                <label asp-for="ObjekatView.Tip" class="control-label"></label>
+                <input asp-for="ObjekatView.Tip" class="form-control" disabled />
+                <span asp-validation-for="ObjekatView.Tip" class="text-danger"></span>
+            </div>
+            <div class="form-col-3">
+                <label asp-for="ObjekatView.VrstaCene" class="control-label"></label>
+                <input asp-for="ObjekatView.VrstaCene" class="form-control" disabled />
+                <span asp-validation-for="ObjekatView.VrstaCene" class="text-danger"></span>
+            </div>
+            <div class="form-col-3">
+                <label asp-for="ObjekatView.VrstaZaliha.Naziv" class="control-label">Vrsta zaliha</label>
+                <input asp-for="ObjekatView.VrstaZaliha.Naziv" class="form-control" disabled />
+            </div>
+        </div>
+        <br />
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th class="tdcol-2 last">
+                        <label asp-for="@Model.ZaliheView[0].Naziv" class="control-label"></label>
+                    </th>
+                    <th class="tdcol-1 last">
+                        <label asp-for="@Model.ZaliheView[0].Marka" class="control-label"></label>
+                    </th>
+                    <th class="tdcol-3 last">
+                        <label asp-for="@Model.ZaliheView[0].Kolicina" class="control-label"></label>
+                    </th>
+                    <th class="tdcol-1 last">
+                        <label asp-for="@Model.ZaliheView[0].Cena" class="control-label"></label>
+                    </th>
+                    <th class="tdcol-1 last">
+                        <label asp-for="@Model.ZaliheView[0].JedMere" class="control-label"></label>
+                    </th>
+                    <th hidden>
+
+                    </th>
+                    <th>
+
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < @Model.ZaliheView.Count; i++)
+                {
+
+                    <tr>
+                        <td class="tdcol-2 last">
+                            <select asp-for="@Model.ZaliheView[i].ZaliheId" class="form-control" id="objzaliheid" asp-items="ViewBag.ZaliheId"></select>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ZaliheView[i].Marka" class="form-control" id="objtip" />
+                        </td>
+                        <td class="tdcol-3 last text-right">
+                            <input asp-for="@Model.ZaliheView[i].Kolicina" class="form-control text-right" />
+                            <span asp-validation-for="@Model.ZaliheView[i].Kolicina" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last text-right">
+                            <input asp-for="@Model.ZaliheView[i].Cena" class="form-control text-right" />
+                            <span asp-validation-for="@Model.ZaliheView[i].Cena" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ZaliheView[i].JedMere" class="form-control" />
+                            <span asp-validation-for="@Model.ZaliheView[i].JedMere" class="text-danger" id="objjm"></span>
+                        </td>
+                        <td hidden>
+                            <input asp-for="@Model.ZaliheView[i].Id" />
+                            
+                        </td>
+                        <td>
+                            <button type="submit" asp-action="DeleteItem" asp-route-id="@Model.ZaliheView[i].Id" class="btn btn-danger"><i class="fa fa-trash" title="obriši stavku"></i></button>
+                        </td>
+
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="btn btn-group">
+            <input type="submit" value="Sačuvaj" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+        </div>
+    </form>
+</div>
+

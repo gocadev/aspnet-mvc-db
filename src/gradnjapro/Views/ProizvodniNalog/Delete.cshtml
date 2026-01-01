@@ -1,0 +1,71 @@
+﻿@model gradnjapro.Models.ProizvodniNalog
+
+@{
+    ViewData["Title"] = "Delete";
+}
+<br />
+<h3>Brisanje</h3>
+
+<h4>Da li ste sigurni da želite da obrišete ovaj podatak?</h4>
+<hr />
+<div>
+    
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.DateDoc)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DateDoc)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Opis)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Opis)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ObjekatProizvodId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ObjekatProizvod.Naziv)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ObjekatMaterijal)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ObjekatMaterijal.Naziv)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Kolicina)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Kolicina)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Cena)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Cena)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Partner)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Partner.Naziv)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.UserId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ApplicationUser.FirstName)
+            @Html.DisplayFor(model => model.ApplicationUser.LastName)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Brisanje" class="btn btn-danger" /> 
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak proizvodnih nalog</a>
+    </form>
+</div>

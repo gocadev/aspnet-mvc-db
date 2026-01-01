@@ -1,0 +1,63 @@
+﻿@model gradnjapro.Models.RecepturaViewModels.RecepturaStavkeViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<br />
+
+<div class="col page">
+    <br />
+    <h1>Receptura</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-4 border">
+            @Html.DisplayNameFor(model => model.RecepturaView.Naziv)
+            @Html.DisplayFor(model => model.RecepturaView.Naziv)
+        </div>
+        <div class="col-md-4 border">
+            @Html.DisplayNameFor(model => model.RecepturaView.DateDoc)
+            @Html.DisplayFor(model => model.RecepturaView.DateDoc)
+        </div>
+        <div class="col-md-4 border">
+            @Html.DisplayNameFor(model => model.RecepturaView.Opis)
+            @Html.DisplayFor(model => model.RecepturaView.Opis)
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].Stavka)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].Naziv)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].Kolicina)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].Skart)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].JedMere)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].IznosSkarta)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ReceptureStavkaView[0].NominalnaKolicina)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ReceptureStavkaView)
+                {
+                    <tr>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Stavka)</td>
+                        <td class="tdcol-2 last">@Html.DisplayFor(model => item.Naziv)</td>
+                        <td class="tdcol-3 last text-right">@Html.DisplayFor(model => item.Kolicina)</td>
+                        <td class="tdcol-1 last text-right">@Html.DisplayFor(model => item.Skart)</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.JedMere)</td>
+                        <td class="tdcol-1 last text-right">@Html.DisplayFor(model => item.IznosSkarta)</td>
+                        <td class="tdcol-2 last text-right">@Html.DisplayFor(model => item.NominalnaKolicina)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn btn-group">
+        <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+        <a asp-action="Edit" asp-route-id="@Model.RecepturaView.Id" class="btn btn-outline-secondary">Izmena</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak receptura</a>
+    </div>
+</div>

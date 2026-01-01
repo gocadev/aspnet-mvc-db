@@ -1,0 +1,56 @@
+﻿@model IEnumerable<gradnjapro.Models.Tarife>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<br />
+
+<h4>Spisak preskih stopa, tarifa, akciza</h4>
+<hr />
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Dodaj novu tarifu</a>
+</p>
+<table class="table table-bordered" role="grid">
+    <thead class="thead-custom">
+        <tr>
+            <th class="tdcol-3">
+                @Html.DisplayNameFor(model => model.Naziv)
+            </th>
+            <th class="tdcol-2">
+                @Html.DisplayNameFor(model => model.Tip)
+            </th>
+            <th class="tdcol-2">
+                @Html.DisplayNameFor(model => model.Stopa)
+            </th>
+            <th class="tdcol-2">
+                @Html.DisplayNameFor(model => model.DateCreated)
+            </th>
+            <th class="tdcol-3"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="tdcol-3">
+                    @Html.DisplayFor(modelItem => item.Naziv)
+                </td>
+                <td class="tdcol-2">
+                    @Html.DisplayFor(modelItem => item.Tip)
+                </td>
+                <td class="tdcol-2">
+                    @Html.DisplayFor(modelItem => item.Stopa)
+                </td>
+                <td class="tdcol-2">
+                    @Html.DisplayFor(modelItem => item.DateCreated)
+                </td>
+                <td class="btn-group">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

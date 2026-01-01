@@ -1,0 +1,102 @@
+﻿@model IEnumerable<gradnjapro.Models.DokumentViewModels.DokumentView>
+
+@{
+    ViewData["Title"] = "Spisak dokumenata";
+}
+
+<br/>
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div>
+    <p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Dodaj novi dokument</a>
+    </p>
+    <form asp-action="Index" enctype="multipart/form-data">
+        <p>
+            Izaberi vrstu dokumenta @Html.DropDownList("SelectedVD", null, "Sva dokumenta", new { @class = "form-control" })
+            Izaberi status dokumenta @Html.DropDownList("SelectedStatus", null, "Sva dokumenta", new { @class = "form-control" })
+            Izaberi status potvrde prijema/otpreme zaliha @Html.DropDownList("SelectedPotvrda", null, "Sva dokumenta", new { @class = "form-control" })
+            <button type="submit" class="btn btn-outline-secondary"><i class="fa fa-filter"></i></button>
+        </p>
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.VrstaDokumentaId)
+                        <br />
+                        @Html.DisplayNameFor(model => model.Id)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.VrstaVezniDokumentId)
+                        <br />
+                        @Html.DisplayNameFor(model => model.VezniDokumentId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.DateDoc)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.UserId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Status)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ObjekatId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PartnerId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.PrevoznikId)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(model => item.VrstaDokumenta.Naziv)
+                            <br />
+                            @Html.DisplayFor(model => item.Id)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.VrstaVezniDokumentId)
+                            <br />
+                            @Html.DisplayFor(model => item.VezniDokumentId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.DateDoc)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ApplicationUser.FirstName) &nbsp;
+                            @Html.DisplayFor(modelItem => item.ApplicationUser.LastName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Status)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Objekat.Naziv)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Partner.Naziv)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Prevoznik.Naziv)
+                        </td>
+                        <td class="btn-group" @*role="group"*@>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Izmena dokumenta">Izmeni</a>
+                            <a asp-action="EditPotvrda" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Potvrda prijema i otpreme zaliha">Potvrda</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Detalji dokumenta i štampa">Detalji</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Brisanje dokumenta">Brisanje</a>
+                            <a asp-action="Copy" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Kopiranje dokumenta">Copy</a>
+
+                            @*<button type="submit" asp-action="Copy" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Kopiranje dokumenta u novi">Copy</button>*@
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </form>
+</div>

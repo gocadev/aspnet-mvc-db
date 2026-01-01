@@ -1,0 +1,81 @@
+﻿    @model IEnumerable<gradnjapro.Models.ProizvodniNalogViewModels.ProizvodniNalogView>
+
+@{
+    ViewData["Title"] = "Spisak proizvodnih naloga";
+}
+<br />
+<h3>@ViewData["Title"].</h3>
+<hr />
+<div class="col">
+    <p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Dodavanje novog naloga</a>
+    </p>
+
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdcol-1 last">
+                    @Html.DisplayNameFor(model => model.Single().DateDoc)
+                </th>
+                <th class="tdcol-2 last">
+                    @Html.DisplayNameFor(model => model.Single().ProizvodId)
+                </th>
+                <th class="tdcol-2 last">
+                    @Html.DisplayNameFor(model => model.Single().Kolicina)
+                </th>
+                <th class="tdcol-2 last">
+                    @Html.DisplayNameFor(model => model.Single().ObjekatMaterijalId)
+                    <br />
+                    @Html.DisplayNameFor(model => model.Single().ObjekatProizvodId)
+                </th>
+                <th class="tdcol-2 last">
+                    @Html.DisplayNameFor(model => model.Single().PartnerId)
+                </th>
+                <th class="tdcol-1 last">
+                    @Html.DisplayNameFor(model => model.Single().UserId)
+                </th>
+                <th class="tdcol-1 last">
+                    @Html.DisplayNameFor(model => model.Single().Status)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+            <tr>
+                <td class="tdcol-1 last">
+                    @Html.DisplayFor(model => item.DateDoc)
+                </td>
+                <td class="tdcol-2 last">
+                    @Html.DisplayFor(model => item.Zalihe.Naziv)
+                    @Html.DisplayFor(model => item.Zalihe.Marka)
+                </td>
+                <td class="tdcol-2 last text-right">
+                    @Html.DisplayFor(model => item.Kolicina)
+                </td>
+                <td class="tdcol-2 last">
+                    @Html.DisplayFor(model => item.ObjekatMaterijal.Naziv)
+                    <br />
+                    @Html.DisplayFor(model => item.ObjekatProizvod.Naziv)
+                </td>
+                <td class="tdcol-1 last">
+                    @Html.DisplayFor(model => item.Partner.Naziv)
+                </td>
+                <td class="tdcol-1 last">
+                    @Html.DisplayFor(model => item.ApplicationUser.FirstName)
+                    @Html.DisplayFor(model => item.ApplicationUser.LastName)
+                </td>
+                <td class="tdcol-1 last">
+                    @Html.DisplayFor(model => item.Status)
+                </td>
+                <td class="btn-group">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

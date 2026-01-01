@@ -1,0 +1,62 @@
+﻿@model IEnumerable<gradnjapro.Models.RecepturaViewModels.RecepturaView>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<br />
+<h1>Spisak receptura</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Dodaj novu recepturu</a>
+</p>
+<div class="page">
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().Id)
+                </th>
+                <th hidden>
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().ProizvodId)
+                </th>
+                <th class="tdcol-1">
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().DateDoc)
+                </th>
+                <th class="tdcol-3">
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().Naziv)
+                </th>
+                <th class="tdcol-3">
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().Opis)
+                </th>
+                <th class="tdcol-4"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td hidden>
+                        @Html.DisplayFor(modelItem => item.ProizvodId)
+                    </td>
+                    <td class="tdcol-1">
+                        @Html.DisplayFor(modelItem => item.DateDoc)
+                    </td>
+                    <td class="tdcol-3">
+                        @Html.DisplayFor(modelItem => item.Naziv)
+                    </td>
+                    <td class="tdcol-3">
+                        @Html.DisplayFor(modelItem => item.Opis)
+                    </td>
+                    <td class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<gradnjapro.Models.ObjekatViewModels.ObjekatView>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<br />
+<h4>Spisak objekata sa zalihama</h4>
+<hr />
+@*<p>
+    <a asp-action="Create">Create New</a>
+</p>*@
+<div>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Naziv)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Tip)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.VrstaCene)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Naziv)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Tip)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.VrstaCene)
+                    </td>
+
+                    <td class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

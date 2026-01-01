@@ -1,0 +1,83 @@
+﻿@model gradnjapro.Models.DokumentViewModels.DokumentStavkeViewModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<br />
+<h3>Brisanje dokumenta</h3>
+
+<h4>Da li ste sigurni da želite da obrišete ovaj podatak?</h4>
+<hr />
+
+
+<dl class="row">
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.VrstaDokumentaId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.VrstaDokumenta.Naziv)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.DateCreated)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.DateCreated)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.DateUpdated)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.DateUpdated)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.Opis)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.Opis)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.UserId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.ApplicationUser.FirstName)&nbsp;
+        @Html.DisplayFor(model => model.DokumentView.ApplicationUser.LastName)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.Status)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.Status)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.ObjekatId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.Objekat.Naziv)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.PartnerId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.Partner.Naziv)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.PrevoznikId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.Prevoznik.Naziv)
+    </dd>
+    <dt class="col-md-2">
+        @Html.DisplayNameFor(model => model.DokumentView.VezniDokumentId)
+    </dt>
+    <dd class="col-md-10">
+        @Html.DisplayFor(model => model.DokumentView.VezniDokumentId)
+    </dd>
+</dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="@Model.DokumentView.Id" />
+        <input type="submit" value="Brisanje" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak dokumenata</a>
+    </form>
+

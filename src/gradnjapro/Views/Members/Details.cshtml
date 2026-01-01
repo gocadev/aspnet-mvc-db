@@ -1,0 +1,66 @@
+@model gradnjapro.Models.ManageViewModels.ManageUserViewModel
+
+    @{
+        ViewData["Title"] = "Podaci o korisniku";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+
+<div>
+    <br />
+    <h4>@ViewData["Title"].</h4>
+    <hr />
+    <dl class="list-inline-item border">
+        <dt>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        @*<dt>
+                @Html.DisplayNameFor(model => model.EmailConfirmed)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.EmailConfirmed)
+            </dd>*@
+        <dt>
+            @Html.DisplayNameFor(model => model.LockoutEnabled)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LockoutEnabled)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LockoutEnd)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LockoutEnd)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.UserName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.UserName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+    </dl>
+</div>
+<div class="btn-group">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Izmena</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak korisnika</a>
+</div>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<gradnjapro.Models.DokumentViewModels.DokumentStanjeView>
+
+@{
+    ViewData["Title"] = "Spisak početnih stanja";
+}
+
+<br/>
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div>
+    <p>
+        <a asp-action="CreateStanje" class="btn btn-outline-secondary col-mb">Dodaj novi dokument</a>
+    </p>
+    <table class="table table-bordered" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.VrstaDokumentaId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DateCreated)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DateUpdated)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Opis)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.UserId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ObjekatId)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.VrstaDokumenta.Naziv)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DateCreated)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DateUpdated)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Opis)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ApplicationUser.FirstName) &nbsp;
+                        @Html.DisplayFor(modelItem => item.ApplicationUser.LastName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Objekat.Naziv)
+                    </td>
+                    <td class="btn-group" role="group">
+                        <a asp-action="EditStanje" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmeni</a>
+                        <a asp-action="DetailsStanje" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                        <a asp-action="DeleteStanje" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                        <a asp-action="Copy" asp-route-id="@item.Id" class="btn btn-outline-secondary">Kopiranje</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

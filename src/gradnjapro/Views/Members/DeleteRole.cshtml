@@ -1,0 +1,30 @@
+﻿@model gradnjapro.Models.AccountViewModels.UserRoleViewModel
+
+@{
+    ViewData["Title"] = "Brisanje dozvole/pravila pristupa korisnika";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<br />
+<h4>@ViewData["Title"].</h4>
+<h4>Da li ste sigurni da želite da izbrišete podatak?</h4>
+<hr />
+<div>
+
+    <input type="hidden" asp-for="UserId" />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.RoleViewModel.RoleName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.RoleViewModel.RoleName)
+        </dd>
+    </dl>
+
+    <form asp-action="DeleteRole" asp-route-id="@Model.UserId" asp-route-role="@Model.RoleViewModel.RoleName">
+        <div class="form-actions no-color">
+            <input type="submit" value="Brisanje" class="btn btn-outline-secondary" />
+            <a asp-action="ListRoles" class="btn btn-outline-secondary">Povratak na spisak dozvola/pravila pristupa</a>
+        </div>
+    </form>
+</div>
+

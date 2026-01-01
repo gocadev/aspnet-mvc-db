@@ -1,0 +1,71 @@
+﻿
+@model gradnjapro.Models.DokumentViewModels.DokumentStavkeViewModel
+
+<br />
+<h4>
+    @Html.DisplayFor(model => model.DokumentView.VrstaDokumenta.Naziv)
+    &nbsp;&nbsp;broj&nbsp;&nbsp;
+    @Html.DisplayFor(model => model.DokumentView.Id)
+    &nbsp;&nbsp;/&nbsp;&nbsp;datum &nbsp;&nbsp;
+    @Html.DisplayFor(model => model.DokumentView.DateDoc)
+</h4>
+<hr />
+<div>
+    <div class="row">
+
+        <div class="col-md-8 border">
+            @Html.DisplayNameFor(model => model.DokumentView.Opis)
+            @Html.DisplayFor(model => model.DokumentView.Opis)
+        </div>
+
+        <div class="col-md-4 border">
+            @Html.DisplayNameFor(model => model.DokumentView.Status)
+            @Html.DisplayFor(model => model.DokumentView.Status)
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 border">
+            @Html.DisplayNameFor(model => model.DokumentView.ObjekatId)
+            @Html.DisplayFor(model => model.DokumentView.Objekat.Naziv)
+        </div>
+        <div class="col-md-3 border">
+            @Html.DisplayNameFor(model => model.DokumentView.PartnerId)
+            @Html.DisplayFor(model => model.DokumentView.Partner.Naziv)
+        </div>
+    </div>
+    <br />
+    @*</div>*@
+    <div class="row">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-light">
+                <tr>
+                    <th class="tdcol-1 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].Stavka)</th>
+                    <th class="tdcol-2 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].ZaliheId)</th>
+                    <th class="tdcol-1 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].Marka)</th>
+                    <th class="tdcol-2 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].Kolicina)</th>
+                    <th class="tdcol-1 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].JedMere)</th>
+                    <th class="tdcol-2 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].Cena)</th>
+                    <th class="tdcol-2 last border">@Html.DisplayNameFor(model => model.DokumentStavke[0].Vrednost)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.DokumentStavke)
+                {
+                    <tr>
+
+                        <td class="tdcol-1 last border">@Html.DisplayFor(model => item.Stavka)</td>
+                        <td class="tdcol-2 last border">@Html.DisplayFor(model => item.Zalihe.Naziv)</td>
+                        <td class="tdcol-1 last border">@Html.DisplayFor(model => item.Zalihe.Marka)</td>
+                        <td class="tdcol-2 last border">@Html.DisplayFor(model => item.Kolicina)</td>
+                        <td class="tdcol-1 last border">@Html.DisplayFor(model => item.JedMere)</td>
+                        <td class="tdcol-2 last border">@Html.DisplayFor(model => item.Cena)</td>
+                        <td class="tdcol-2 last border">@Html.DisplayFor(model => item.Vrednost)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<br />
+
+

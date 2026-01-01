@@ -1,0 +1,45 @@
+@model ApplicationRole
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<br />
+<h3>Brisanje dozvole/pravila pristupa</h3>
+
+<h4>Da li ste sigurni da zelite da obrisete ovaj podatak?</h4>
+<hr />
+<div>
+
+    <input type="hidden" asp-for="Id" />
+    <dl class="row">
+
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        @*<dt>
+                @Html.DisplayNameFor(model => model.NormalizedName)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.NormalizedName)
+            </dd>
+            <dt>
+                @Html.DisplayNameFor(model => model.ConcurrencyStamp)
+            </dt>
+            <dd>
+                @Html.DisplayFor(model => model.ConcurrencyStamp)
+            </dd>*@
+    </dl>
+</div>
+    <div>
+        <form asp-action="Delete">
+            <div class="form-actions no-color">
+                <input type="submit" value="Brisanje" class="btn btn-outline-secondary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+            </div>
+        </form>
+    </div>

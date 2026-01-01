@@ -1,0 +1,30 @@
+﻿@model gradnjapro.Models.ReportViewModels.PrimljenjiMaterijali.PrimljeniMaterijaliObjekat
+
+@{
+    ViewData["Title"] = "Primljeni materijali/proizvodi";
+}
+
+<br/>
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div>
+    <form asp-action="Prijem" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-3">
+                <label asp-for="@Model.ObjekatId" class="control-label"></label>
+                <select asp-for="@Model.ObjekatId" asp-items="@ViewBag.ObjekatId" class="form-control"></select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="@Model.OdDatuma" class="control-label"></label>
+                <input asp-for="@Model.OdDatuma" class="form-control datepicker" type="datetime" id="idoddatuma" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="@Model.DoDatuma" class="control-label"></label>
+                <input asp-for="@Model.DoDatuma" class="form-control datepicker" type="datetime" id="iddodatuma" />
+            </div>
+
+        </div>
+
+        <input type="submit" class="btn btn-outline-secondary" value="Prikaži"/>
+    </form>
+</div>

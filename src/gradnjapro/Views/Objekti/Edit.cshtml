@@ -1,0 +1,48 @@
+﻿@model gradnjapro.Models.Objekat
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<br/>
+<h4>Izmena podataka o objektima skladištenja</h4>
+<hr />
+<div class="col">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Naziv" class="control-label"></label>
+                <input asp-for="Naziv" class="form-control" />
+                <span asp-validation-for="Naziv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tip" class="control-label"></label>
+                <select asp-for="Tip" class="form-control" asp-items="Html.GetEnumSelectList<TipObjekta>()"></select>
+                <span asp-validation-for="Tip" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Opis" class="control-label"></label>
+                <input asp-for="Opis" class="form-control" />
+                <span asp-validation-for="Opis" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Adresa" class="control-label"></label>
+                <input asp-for="Adresa" class="form-control" />
+                <span asp-validation-for="Adresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VrstaCene" class="control-label"></label>
+                <select asp-for="VrstaCene" class="form-control" asp-items="Html.GetEnumSelectList<TipCene>()"></select>
+                <span asp-validation-for="VrstaCene" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Sačuvaj" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak objekata skladištenja</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+

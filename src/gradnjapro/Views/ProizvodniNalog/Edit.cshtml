@@ -1,0 +1,225 @@
+﻿@model gradnjapro.Models.ProizvodniNalogViewModels.ProizvodniNalogStavkeViewModel
+
+@{
+    ViewData["Title"] = "Izmena proizvodnih naloga";
+    var prikazi = (Model.ProizvodniNalogView.Status == StatusDokumenta.Zatvoren);
+    var prom = (Model.ProizvodniNalogStavkeView.First().MaterijalId > 0);
+}
+
+<br />
+
+<h4>@ViewData["Title"].</h4>
+
+@{
+    if (Model.ProizvodniNalogView.Status == StatusDokumenta.Otvoren)
+    {
+        <div>
+            <div class="alert-danger">
+                Nakon zatvaranja dokumenta nisu dozvoljene promene u dokumentu! Proveriti dokument!
+            </div>
+
+            @Html.ActionLink("Zatvori", "Final", "ProizvodniNalog", new { idpn = Model.ProizvodniNalogView.Id, idchk = Model.ProizvodniNalogView.CreateDoc.ToString() }, new { @class = "btn btn-danger" })
+        </div>
+    }
+}
+<hr />
+
+<div class="col">
+    <form asp-action="Edit" enctype="multipart/form-data">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @{ if (!prikazi)
+            {
+                <div class="alert-warning">
+                    Označavanjem polja automatski se kreiraju interne otpremnice i prijemnice.
+                    Označite polje, sačuvajte dokument, zatim zatvorite dokument.
+                    Da bi se potvrdilo stanje otvorite kreirana dokumenta i prevedite u zatvorena dokumenta!
+                </div>
+                <input asp-for="ProizvodniNalogView.CreateDoc" type="checkbox" value="true" id="idchk" />
+            }
+        }
+
+    <div class="form-row">
+        <div class="col-md-1">
+            <label asp-for="ProizvodniNalogView.Id" class="control-label"></label>
+            <input asp-for="ProizvodniNalogView.Id" class="form-control" type="text" id="idpn" disabled />
+            <span asp-validation-for="ProizvodniNalogView.Id" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="ProizvodniNalogView.DateDoc" class="control-label"></label>
+            <input asp-for="ProizvodniNalogView.DateDoc" class="form-control" type="text" value="@DateTime.Today.ToString("dd/MM/yyyy")" disabled="@prikazi" />
+            <span asp-validation-for="ProizvodniNalogView.DateDoc" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="ProizvodniNalogView.Status" class="control-label"></label>
+            <input asp-for="ProizvodniNalogView.Status" asp-items="Html.GetEnumSelectList<StatusDokumenta>()" class="form-control" disabled="@prikazi" />
+            <span asp-validation-for="ProizvodniNalogView.Status" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="ProizvodniNalogView.UserId" class="control-label"></label>
+            <input asp-for="ProizvodniNalogView.UserId" class="form-control" value="@ViewBag.UserId" disabled />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="ProizvodniNalogView.Opis" class="control-label"></label>
+            <input asp-for="ProizvodniNalogView.Opis" class="form-control" disabled="@prikazi" />
+            <span asp-validation-for="ProizvodniNalogView.Opis" class="text-danger"></span>
+        </div>
+    </div>
+        <div class="form-row">
+            <div class="col-md-4">
+                <label asp-for="ProizvodniNalogView.ObjekatMaterijalId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.ObjekatMaterijalId" asp-items="ViewBag.ObjekatMaterijalId" id="idobjekatmaterijal" class="form-control" disabled="@prikazi"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ProizvodniNalogView.ObjekatProizvodId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.ObjekatProizvodId" class="form-control" asp-items="ViewBag.ObjekatProizvodId" id="idobjekatproizvod" disabled="@prikazi"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ProizvodniNalogView.PartnerId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.PartnerId" class="form-control" asp-items="ViewBag.PartnerId" id="idpartner" disabled="@prikazi"></select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.ProizvodId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.ProizvodId" class="form-control" asp-items="ViewBag.ProizvodId" id="idproizvod"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ProizvodniNalogView.RecepturaId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.RecepturaId" class="form-control" asp-items="ViewBag.RecepturaId" id="idreceptura" disabled="@prom"></select>
+            </div>
+            <div class="col-md-5">
+                <label class="control-label">Promena recepture brisanje i dodavanje</label>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-primary" onclick="dodajStavkeRecepture()" disabled="@prom">
+                        <i class="fa fa-plus" title="dodaj stavke recepture u proizvodni nalog"></i>
+                    </button>
+                    <button type="submit" class="btn btn-danger" asp-action="DeleteItems" asp-route-id="@Model.ProizvodniNalogView.Id"
+                            title="Pre promene recepture obrisati stavke" disabled="@prikazi">
+                        <i class="fa fa-trash" title="Briši stavke proizvodnog naloga"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.VrstaVezniDokumentId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.VrstaVezniDokumentId" asp-items="ViewBag.VrstaDokumentaId" class="form-control"></select>
+                <span asp-validation-for="ProizvodniNalogView.VrstaVezniDokumentId" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.VezniDokumentId" class="control-label"></label>
+                <select asp-for="ProizvodniNalogView.VezniDokumentId" asp-items="ViewBag.VezniDokumentId" class="form-control"></select>
+                <span asp-validation-for="ProizvodniNalogView.VrstaDokumentaId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.Kolicina" class="control-label"></label>
+                <input asp-for="ProizvodniNalogView.Kolicina" class="form-control" id="idkolproizvod" disabled="@prikazi" onchange="getUkupniTrosak()" />
+                <span asp-validation-for="ProizvodniNalogView.Kolicina" class="text-danger"></span>
+            </div>
+            <div class="col-md-1">
+                <label asp-for="ProizvodniNalogView.JedMere" class="control-label"></label>
+                <input asp-for="ProizvodniNalogView.JedMere" class="form-control" id="idjmproizvod" disabled="@prikazi" />
+                <span asp-validation-for="ProizvodniNalogView.JedMere" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.Cena" class="control-label"></label>
+                <input asp-for="ProizvodniNalogView.Cena" class="form-control" id="idcenaproizvod" disabled="@prikazi" onchange="getUkupniTrosak()" />
+                <span asp-validation-for="ProizvodniNalogView.Cena" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ProizvodniNalogView.Vrednost" class="control-label"></label>
+                <input asp-for="ProizvodniNalogView.Vrednost" class="form-control" id="idvredproizvod" disabled="@prikazi" />
+                <span asp-validation-for="ProizvodniNalogView.Vrednost" class="text-danger"></span>
+            </div>
+        </div>
+        <br />
+        <div class="form-row">
+            <table class="table table-bordered table-responsive table-hover" role="grid">
+                <thead class="thead-custom">
+                    <tr>
+                        <th class="tdcol-1 last">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].Stavka" class="control-label"></label>
+                        </th>
+                        <th class="last tdcol-3">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].MaterijalId" class="control-label"></label>
+                        </th>
+                        <th class="last  tdcol-2">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].Kolicina" class="control-label"></label>
+                        </th>
+                        <th class="last  tdcol-1">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].JedMere" class="control-label"></label>
+                        </th>
+                        <th class="last  tdcol-1">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].Cena" class="control-label"></label>
+                        </th>
+                        <th class="last tdcol-1">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].Skart" class="control-label"></label>
+                        </th>
+                        <th class="last  tdcol-1">
+                            <label asp-for="@Model.ProizvodniNalogStavkeView[0].Vrednost" class="control-label"></label>
+                        </th>
+                        <th hidden>
+
+                        </th>
+                        <th class="last  tdcol-1">
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @for (int i = 0; i < Model.ProizvodniNalogStavkeView.Count; i++)
+                    {
+
+                        <tr id=@("stavke"+i) @*id="stavke" class="stavke"*@>
+                            <td class="tdcol-1 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].Stavka" class="form-control text-right" />
+                            </td>
+                            <td class="tdcol-3 last">
+                                <select asp-for="@Model.ProizvodniNalogStavkeView[i].MaterijalId" class="form-control" id=@("idzalihe" + i) asp-items="ViewBag.MaterijalId" disabled="@prikazi" onchange="getItemNalog(@i)"></select>
+                            </td>
+                            <td class="tdcol-2 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].Kolicina" id=@("idkolicina" + i) class="form-control text-right" disabled="@prikazi" onchange="vrednostStavkiNaloga(@i)" />
+                                <span asp-validation-for="@Model.ProizvodniNalogStavkeView[i].Kolicina" class="text-danger"></span>
+                            </td>
+                            <td class="tdcol-1 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].JedMere" id=@("idjedmere" + i) class="form-control text-right" disabled="@prikazi" />
+                            </td>
+                            <td class="tdcol-1 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].Cena" id=@("idcena" + i) class="form-control text-right" disabled="@prikazi" onchange="vrednostStavkiNaloga(@i)" />
+                                <span asp-validation-for="@Model.ProizvodniNalogStavkeView[i].Cena" class="text-danger"></span>
+                            </td>
+                            <td class="tdcol-1 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].Skart" id=@("idskart" + i) class="form-control text-right" disabled="@prikazi" onchange="vrednostStavkiNaloga(@i)" />
+                                <span asp-validation-for="@Model.ProizvodniNalogStavkeView[i].Skart" class="text-danger"></span>
+                            </td>
+                            <td class="tdcol-1 last">
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].Vrednost" id=@("idvrednost" + i) class="form-control text-right" disabled="@prikazi" value="" />
+                                <span asp-validation-for="@Model.ProizvodniNalogStavkeView[i].Vrednost" class="text-danger"></span>
+                            </td>
+                            <td hidden>
+                                <input asp-for="@Model.ProizvodniNalogStavkeView[i].ProizvodniNalogId" class="form-control" />
+                            </td>
+                            <td class="tdcol-1 last">
+                                
+                                <button type="submit" class="btn btn-danger" asp-action="DeleteItem" asp-route-id="@Model.ProizvodniNalogView.Id" asp-route-stavka="@Model.ProizvodniNalogStavkeView[i].Stavka"
+                                        title="Brisanje stavke" disabled="@prikazi">
+                                    <i class="fa fa-trash" title="Brisanje jedne stavke"></i>
+                                </button>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <input type="submit" value="Sačuvaj" class="btn btn-primary" disabled="@prikazi" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak proizvodnih naloga</a>
+        </div>
+    </form>
+</div>

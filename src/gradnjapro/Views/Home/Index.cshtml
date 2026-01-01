@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<br/>
+<div class="text-center">
+    <br/>
+    <h1 class="display-4">Dobrodošli</h1>
+    
+    @if (User.Identity.IsAuthenticated)
+    {
+        <p>Prijavili ste se kao @User.Identity.Name</p>
+        <form method="post" asp-controller="Account" asp-action="Logout">
+            <input type="submit" value="Odjava" />
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login">Prijava</a>
+    }
+    <div>
+        @DateTime.Now
+    </div>
+</div>
+ 

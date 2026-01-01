@@ -1,0 +1,73 @@
+﻿@model IEnumerable<gradnjapro.Models.ReportViewModels.KolicinaZalihaView>
+
+@{
+    ViewData["Title"] = "Promet zaliha";
+}
+
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div id="idprint" class="page">
+    <br />
+    <h5>Od datuma: @ViewBag.OdDatuma - do datuma: @ViewBag.DoDatuma</h5>
+    <h5>Objekat skladištenja - @ViewBag.ObjekatId, vrsta dokumenta - @ViewBag.VrstaDokumentaId</h5>
+    <h5>Vrsta zaliha - @ViewBag.VrstaZalihaId, zalihe - @ViewBag.ZaliheId </h5>
+    <form asp-action="UlazMaterijalaIzvestaj" enctype="multipart/form-data">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().Objekat)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().Dokument)
+                    </th>
+                    <th>
+                        Zalihe
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.First().JedMere)
+                    </th>
+                    <th class="right-align">
+                        @Html.DisplayNameFor(model => model.First().Kolicina)
+                    </th>
+                    <th class="right-align">
+                        @Html.DisplayNameFor(model => model.First().UkupnaKolicina)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Objekat)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Dokument)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Zalihe)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.JedMere)
+                    </td>
+                    <td class="right-align">
+                        @Html.DisplayFor(modelItem => item.Kolicina)
+                    </td>
+                    <td class="right-align">
+                        @Html.DisplayFor(modelItem => item.UkupnaKolicina)
+                    </td>
+                    <th></th>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<div class="btn-group">
+    <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+    <a asp-action="PromeneZaliheView" class="btn btn-outline-secondary">Povratak na parametre izveštaja</a>
+</div>

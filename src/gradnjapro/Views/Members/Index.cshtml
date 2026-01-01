@@ -1,0 +1,76 @@
+@model IEnumerable<gradnjapro.Models.ManageViewModels.ManageUserViewModel>
+
+    @{
+        ViewData["Title"] = "Spisak korisnika";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+<br />
+<h4>@ViewData["Title"].</h4>
+    <hr />
+        <p>
+            <a asp-action="Create" class="btn btn-outline-secondary">Dodaj novog korisnika</a>
+        </p>
+
+        <form asp-action="Index" asp-controller="Members" enctype="multipart/form-data">
+            <table class="table table-bordered" role="grid">
+                <thead class="thead-custom">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FirstName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.LastName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Email)
+                        </th>
+                        @*<th>
+                            @Html.DisplayNameFor(model => model.EmailConfirmed)
+                        </th>*@
+                        <th>
+                            @Html.DisplayNameFor(model => model.UserName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Status)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FirstName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.LastName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            @*<td>
+                                @Html.DisplayFor(modelItem => item.EmailConfirmed)
+                            </td>*@
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UserName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td>
+                                <div class="btn btn-group">
+                                    <div class="btn btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalji</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                                        <a asp-controller="Account" asp-action="ResetPassword" asp-route-id="@item.Id" class="btn btn-outline-secondary">Reset lozinke</a>
+                                    </div>
+                                    <a asp-action="ListRoles" asp-route-id="@item.Id" class="btn btn-outline-secondary">Spisak dozvola/pravila pristupa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </form>

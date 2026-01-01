@@ -1,0 +1,129 @@
+﻿@model gradnjapro.Models.RecepturaViewModels.RecepturaStavkeViewModel
+
+@{
+    ViewData["Title"] = "Formiranje recepture";
+}
+
+<br />
+<h4>@ViewData["Title"]</h4>
+<hr />
+<div class="col">
+    <div class="col-auto">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-row">
+                <div class="col-md-3">
+                    <label asp-for="RecepturaView.ProizvodId" class="control-label" id="idproizvod"></label>
+                    <select asp-for="RecepturaView.ProizvodId" class="form-control" asp-items="ViewBag.ProizvodId"></select>
+                    <span asp-validation-for="RecepturaView.ProizvodId" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="RecepturaView.DateDoc" class="control-label"></label>
+                    <input asp-for="RecepturaView.DateDoc" class="form-control" type="text" value="@DateTime.Today.ToString("dd/MM/yyyy")" />
+                    <span asp-validation-for="RecepturaView.DateDoc" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="RecepturaView.Opis" class="control-label"></label>
+                    <input asp-for="RecepturaView.Opis" class="form-control" />
+                    <span asp-validation-for="RecepturaView.Opis" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="RecepturaView.Status" class="control-label"></label>
+                    <select asp-for="RecepturaView.Status" asp-items="Html.GetEnumSelectList<StatusDokumenta>()" class="form-control"></select>
+                    <span asp-validation-for="RecepturaView.Status" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <input asp-for="RecepturaView.UserId" type="hidden" value="@ViewBag.UserId" />
+                    <label asp-for="RecepturaView.UserId" class="control-label"></label>
+                    <label asp-for="RecepturaView.UserId" class="control-label text-info">@User.Identity.Name</label>
+                </div>
+            </div>
+            <br />
+            <div class="form-row">
+                <table class="table table-bordered table-responsive table-hover" role="grid" cellpadding="0" cellspacing="0">
+                    <thead class="thead-custom">
+                        <tr>
+                            <th hidden>
+
+                            </th>
+                            <th class="tdcol-1 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].Stavka" class="control-label"></label>
+                            </th>
+                            <th class="tdcol-2 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].MaterijalId" class="control-label"></label>
+                            </th>
+                            <th class="tdcol-2 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].Kolicina" class="control-label"></label>
+                            </th>
+                            <th class="tdcol-1 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].Skart" class="control-label"></label>
+                            </th>
+                            <th class="tdcol-1 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].JedMere" class="control-label"></label>
+                            </th>
+                            <th class="tdcol-2 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].IznosSkarta" class="control-label"></label>
+                            </th>
+
+                            <th class="tdcol-2 last">
+                                <label asp-for="@Model.ReceptureStavkaView[0].NominalnaKolicina" class="control-label"></label>
+                            </th>
+                            <th hidden>
+
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @*Model.ReceptureStavkaView.Count*@
+                        @for (int i = 0; i < 10; i++)
+                        {
+
+                            <tr>
+                                <td hidden>
+                                    <input asp-for="@Model.ReceptureStavkaView[i].Id" type="hidden" />
+                                </td>
+                                <td class="tdcol-1 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].Stavka" class="form-control" type="text" id="idstavka" value="@(i+1)" />
+                                </td>
+                                <td class="tdcol-2 last">
+                                    <select asp-for="@Model.ReceptureStavkaView[i].MaterijalId" class="form-control" asp-items="ViewBag.MaterijalId" id=@("idmaterijal" + i.ToString()) onchange="changeFJM(@i)"></select>
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].MaterijalId" class="text-danger"></span>
+                                </td>
+                                <td class="tdcol-2 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].Kolicina" class="form-control" id=@("idkolicina" + i.ToString()) onchange="changeKolSkart(@i)" />
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].Kolicina" class="text-danger"></span>
+                                </td>
+                                <td class="tdcol-1 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].Skart" class="form-control" id=@("idskart" + i.ToString()) onchange="changeKolSkart(@i)" />
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].Skart" class="text-danger"></span>
+                                </td>
+                                <td class="tdcol-1 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].JedMere" class="form-control" id=@("idjedmere" + i.ToString()) />
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].JedMere" class="text-danger"></span>
+                                </td>
+                                <td class="tdcol-2 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].IznosSkarta" class="form-control" id=@("idiznosskarta" + i.ToString()) />
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].IznosSkarta" class="text-danger"></span>
+                                </td>
+                                <td class="tdcol-2 last">
+                                    <input asp-for="@Model.ReceptureStavkaView[i].NominalnaKolicina" class="form-control" id=@("idnomkolicina" + i.ToString()) />
+                                    <span asp-validation-for="@Model.ReceptureStavkaView[i].NominalnaKolicina" class="text-danger"></span>
+                                </td>
+                                <td hidden>
+                                    <input asp-for="@Model.ReceptureStavkaView[i].RecepturaId" type="hidden" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="btn btn-group">
+                <input type="submit" value="Sačuvaj" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak receptura</a>
+
+            </div>
+        </form>
+        </div>
+    </div>
+
+

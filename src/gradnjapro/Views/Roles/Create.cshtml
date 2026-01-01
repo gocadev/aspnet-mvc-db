@@ -1,0 +1,36 @@
+@model gradnjapro.Models.AccountViewModels.RoleViewModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<br/>
+<h4>Dodavanje dozvole/pravila pristupa za korisnika</h4>
+<hr/>
+
+<form asp-action="Create" asp-controller="Roles" enctype="multipart/form-data">
+    <div class="form-horizontal">
+        <h4>Dozvola</h4>
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label asp-for="RoleName" class="col-md-2 control-label"></label>
+            <div class="col-md-10">
+                <input asp-for="RoleName" class="form-control" />
+                <span asp-validation-for="RoleName" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Dodaj" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak pravila/dozvola za rad</a>
+</div>
+

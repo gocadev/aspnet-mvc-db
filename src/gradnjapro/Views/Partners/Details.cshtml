@@ -1,0 +1,61 @@
+﻿@model gradnjapro.Models.Partner
+
+@{
+    ViewData["Title"] = "Details";
+}
+    <br />
+    <div class="page">
+        <br />
+        <h4>Detalji o partnerima</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.Naziv)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.Naziv)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.Tip)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.Tip)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.Adresa)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.Adresa)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.PIB)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.PIB)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.TekuciRacun)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.TekuciRacun)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.MB)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.MB)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.Napomena)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.Napomena)
+            </dd>
+        </dl>
+
+        <div class="btn-group">
+            <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Izmena</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+        </div>
+    </div>

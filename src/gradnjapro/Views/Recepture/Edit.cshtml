@@ -1,0 +1,155 @@
+﻿@model gradnjapro.Models.RecepturaViewModels.RecepturaStavkeViewModel
+
+@{
+    ViewData["Title"] = "Izmena recepture";
+    var prikazi = Model.RecepturaView.Status == StatusDokumenta.Zatvoren;
+}
+
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div class="col">
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input asp-for="@Model.RecepturaView.Id" type="hidden" />
+
+        <div class="form-row">
+            <div class="col-md-3">
+                <label asp-for="@Model.RecepturaView.ProizvodId" class="control-label"></label>
+                <select asp-for="@Model.RecepturaView.ProizvodId" class="form-control" asp-items="ViewBag.ProizvodId" id="idproizvod" disabled="@prikazi"></select>
+                <span asp-validation-for="@Model.RecepturaView.ProizvodId" class="text-danger"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="@Model.RecepturaView.DateDoc" class="control-label"></label>
+                <input asp-for="@Model.RecepturaView.DateDoc" class="form-control" type="text" value="@DateTime.Today.ToString("dd/MM/yyyy")" disabled="@prikazi">
+                <span asp-validation-for="@Model.RecepturaView.DateDoc" class="text-danger"></span>
+            </div>
+            <div class="col-md-3 ">
+                <label asp-for="@Model.RecepturaView.Opis" class="control-label"></label>
+                <input asp-for="@Model.RecepturaView.Opis" class="input form-control" disabled="@prikazi"/>
+                <span asp-validation-for="@Model.RecepturaView.Opis" class="text-danger"></span>
+            </div>
+            @*</div>
+                <div class="form-row">*@
+            <div class="col-md-2">
+                <label asp-for="RecepturaView.Status" class="control-label"></label>
+                <select asp-for="RecepturaView.Status" asp-items="Html.GetEnumSelectList<StatusDokumenta>()" class="form-control" disabled="@prikazi"></select>
+                <span asp-validation-for="RecepturaView.Status" class="text-danger"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="RecepturaView.UserId" class="control-label"></label>
+                <label asp-for="RecepturaView.UserId" class="control-label text-info">@User.Identity.Name</label>
+                <input asp-for="RecepturaView.UserId" type="hidden" value="@ViewBag.UserId" />
+            </div>
+        </div>
+        <div class="form-row">
+            @{ if (Model.RecepturaView.Status == StatusDokumenta.Otvoren)
+                {
+                    <div>
+                        <div class="alert-danger">
+                            Nakon prevodjenja dokumenta u zatvoren nisu moguće promene! Proveriti dokument!
+                        </div>
+                        <a asp-action="Final" class="btn btn-warning" asp-route-id="@Model.RecepturaView.Id">Zatvori</a>
+                    </div>
+                }
+            }
+        </div>
+        <div>
+            <br />
+            <table class="table table-responsive table-bordered">
+                <thead class="thead-custom">
+                    <tr>
+                        <th hidden>
+
+                        </th>
+                        <th class="tdcol-1 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].Stavka" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-2 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].MaterijalId" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-2 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].Kolicina" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-1 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].Skart" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-1 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].JedMere" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-1 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].IznosSkarta" class="control-label"></label>
+                        </th>
+
+                        <th class="tdcol-2 last">
+                            <label asp-for="@Model.ReceptureStavkaView[0].NominalnaKolicina" class="control-label"></label>
+                        </th>
+                        <th class="tdcol-1 last">
+                        </th>
+                        <th hidden>
+
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.ReceptureStavkaView.Count; i++)
+                    {
+
+                    <tr>
+                        <td hidden>
+                            <input asp-for="@Model.ReceptureStavkaView[i].Id" type="hidden" />
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].Stavka" class="form-control" type="text" id=@("idstavka" + i.ToString()) disabled="@prikazi" />
+                        </td>
+                        <td class="tdcol-2 last">
+                            <select asp-for="@Model.ReceptureStavkaView[i].MaterijalId" class="form-control" asp-items="ViewBag.MaterijalId" id=@("idmaterijal" + i.ToString()) onchange="changeFJM(@i)" disabled="@prikazi"></select>
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].MaterijalId" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-2 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].Kolicina" class="form-control text-right" id=@("idkolicina" + i.ToString()) onchange="changeKolSkart(@i)" disabled="@prikazi" />
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].Kolicina" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].Skart" class="form-control text-right" id=@("idskart" + i.ToString()) onchange="changeKolSkart(@i)" disabled="@prikazi" />
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].Skart" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].JedMere" class="form-control" id=@("idjedmere" + i.ToString()) disabled="@prikazi" />
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].JedMere" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].IznosSkarta" class="form-control text-right" id=@("idiznosskarta" + i.ToString()) disabled="@prikazi" />
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].IznosSkarta" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-2 last">
+                            <input asp-for="@Model.ReceptureStavkaView[i].NominalnaKolicina" class="form-control text-right" id=@("idnomkolicina" + i.ToString()) disabled="@prikazi" />
+                            <span asp-validation-for="@Model.ReceptureStavkaView[i].NominalnaKolicina" class="text-danger"></span>
+                        </td>
+                        <td class="tdcol-1 last">
+                            <button type="submit" class="btn btn-danger" asp-action="DeleteItem" asp-route-id="@Model.ReceptureStavkaView[i].RecepturaId" asp-route-stavka="@Model.ReceptureStavkaView[i].Stavka"
+                                    title="Brisanje stavke" disabled="@prikazi">
+                                <i class="fa fa-trash" title="Brisanje jedne stavke"></i>
+                            </button>
+                        </td>
+                        <td hidden>
+                            <input asp-for="@Model.ReceptureStavkaView[i].RecepturaId" type="hidden" />
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.RecepturaView.Status != StatusDokumenta.Zatvoren)
+        {
+            <div class="form-group">
+                <input type="submit" value="Sačuvaj" class="btn btn-primary" />
+            </div>
+        }
+    </form>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak receptura</a>
+</div>
+

@@ -1,0 +1,44 @@
+﻿@model gradnjapro.Models.ReportViewModels.PromeneZaliheView
+
+@{
+    ViewData["Title"] = "Promet zaliha";
+}
+
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<form asp-action="PromeneZaliheView" enctype="multipart/form-data">
+    <div class="form-row">
+        <div class="col-md-3">
+            Izaberi objekat skladištenja
+            <select asp-for="@Model.ObjekatId" class="form-control" asp-items="ViewBag.ObjekatId"></select>
+        </div>
+        <div class="col-md-3">
+            Izaberi vrstu dokumenta
+            <select asp-for="@Model.DokumentId" class="form-control" asp-items="ViewBag.VrstaDokumentaId"></select>
+        </div>
+        <div class="col-md-3">
+            Izaberi vrstu zaliha
+            <select asp-for="@Model.VrstaZalihaId" class="form-control" asp-items="ViewBag.VrstaZalihaId"></select>
+        </div>
+        <div class="col-md-3">
+            Izaberi zalihe
+            <select asp-for="@Model.ZaliheId" class="form-control" asp-items="ViewBag.ZaliheId"></select>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="col-md-4">
+            Unesi od datuma <input asp-for="@Model.OdDatuma" class="form-control datepicker" type="text" />
+        </div>
+        <div class="col-md-4">
+            Unesi do datuma <input asp-for="@Model.DoDatuma" class="form-control datepicker" type="text" />
+        </div>
+    </div>
+    <span class="alert-info">Napomena: Izveštaj prikazuje zbirne količine po izabranim parametrima ne prikazuje stanje zaliha</span>
+    <br />
+    <div class="form-row">
+        <div class="col-md-2">
+            <input type="submit" value="Prikazi" class="btn btn-outline-secondary" />
+        </div>
+    </div>
+</form>

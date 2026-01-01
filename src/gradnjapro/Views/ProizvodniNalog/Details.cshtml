@@ -1,0 +1,106 @@
+﻿@model gradnjapro.Models.ProizvodniNalogViewModels.ProizvodniNalogStavkeViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<br />
+<h1>Proizvodni nalog @Html.DisplayFor(model => model.ProizvodniNalogView.Id)</h1>
+
+<hr />
+<div class="col page">
+    <div class="row">
+        <div class="col-md-3 border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.DateDoc)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.DateDoc)
+        </div>
+        <div class="col-md-3  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.Status)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Status)
+        </div>
+        <div class="col-md-3  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.UserId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.ApplicationUser.FirstName)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.ApplicationUser.LastName)
+        </div>
+        <div class="col-md-3  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.Opis)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Opis)
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.ObjekatMaterijalId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.ObjekatMaterijal.Naziv)
+        </div>
+        <div class="col-md-4  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.ObjekatProizvodId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.ObjekatProizvod.Naziv)
+        </div>
+        <div class="col-md-4  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.PartnerId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Partner.Naziv)
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.ProizvodId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Zalihe.Naziv)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Zalihe.Marka)
+        </div>
+        <div class="col-md-6  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.RecepturaId)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.RecepturaId)
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.Kolicina)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Kolicina)
+        </div>
+        <div class="col-md-3  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.Cena)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Cena)
+
+        </div>
+        <div class="col-md-3  border">
+            @Html.DisplayNameFor(model => model.ProizvodniNalogView.Vrednost)
+            @Html.DisplayFor(model => model.ProizvodniNalogView.Vrednost)
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].Stavka)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].MaterijalId)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].Kolicina)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].Cena)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].Skart)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.ProizvodniNalogStavkeView[0].Vrednost)</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ProizvodniNalogStavkeView)
+                {
+                    <tr>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Stavka)</td>
+                        <td class="tdcol-2 last">@Html.DisplayFor(model => item.Zalihe.Naziv)</td>
+                        <td class="tdcol-2 last">@Html.DisplayFor(model => item.Kolicina)</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Cena)</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Skart)</td>
+                        <td class="tdcol-2 last">@Html.DisplayFor(model => item.Vrednost)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-group">
+        <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+        <a asp-action="Edit" asp-route-id="@Model.ProizvodniNalogView.Id" class="btn btn-outline-secondary">Izmena</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak proizvodnih naloga</a>
+    </div>
+</div>

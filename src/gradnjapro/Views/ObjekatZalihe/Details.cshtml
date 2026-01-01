@@ -1,0 +1,72 @@
+﻿@model gradnjapro.Models.ObjekatViewModels.ObjekatZaliheViews
+
+@{
+    ViewData["Title"] = "Details";
+}
+<br />
+
+<div class="col">
+    <br />
+    <h4>Podaci o zalihama u objektu @Html.DisplayFor(model => model.ObjekatView.Naziv)</h4>
+    <hr />
+    @*<div class="row">*@
+        <dl class="col">
+            <dt class="lista-t">@Html.DisplayNameFor(model => model.ObjekatView.Tip)</dt>
+            <dd class="lista-d">@Html.DisplayFor(model => model.ObjekatView.Tip)</dd>
+            <dt class="lista-t">
+                @Html.DisplayNameFor(model => model.ObjekatView.VrstaCene)
+            </dt>
+            <dd class="lista-d">@Html.DisplayFor(model => model.ObjekatView.VrstaCene)</dd>
+        </dl>
+    @*</div>*@
+    <br />
+    <div class="row">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th class="tdcol-2 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().Zalihe.Naziv)
+                    </th>
+                    <th class="tdcol-1 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().Zalihe.Marka)
+                    </th>
+                    <th class="tdcol-3 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().Kolicina)
+                    </th>
+                    <th class="tdcol-1 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().Cena)
+                    </th>
+                    <th class="tdcol-1 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().JedMere)
+                    </th>
+
+                    <th class="tdcol-1 last">
+                        @Html.DisplayNameFor(model => model.ZaliheView.First().Vrednost)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ZaliheView)
+                {
+                <tr>
+                    <td class="tdcol-2 last">@Html.DisplayFor(model => item.Zalihe.Naziv)</td>
+                    <td class="tdcol-1 last">@Html.DisplayFor(model => item.Zalihe.Marka)</td>
+                    <td class="tdcol-3 last text-right">@Html.DisplayFor(model => item.Kolicina)</td>
+                    <td class="tdcol-1 last text-right">@Html.DisplayFor(model => item.Cena)</td>
+                    <td class="tdcol-1 last">@Html.DisplayFor(model => item.JedMere)</td>
+                    <td class="tdcol-1 last text-right">@Html.DisplayFor(model => item.Vrednost)</td>
+                    <td><a asp-action="DetailsStavke" asp-route-id="@item.ZaliheId" asp-route-oid="@Model.ObjekatView.Id" class="btn btn-outline-secondary">Detalji o zalihama</a></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <br />
+    <div class="btn-group">
+        <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+        <a asp-action="Edit" asp-route-id="@Model.ZaliheView.FirstOrDefault().ObjekatId" class="btn btn-outline-secondary">Izmena</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak objekata sa zalihama</a>
+    </div>
+</div>

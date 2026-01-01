@@ -1,0 +1,48 @@
+﻿@model gradnjapro.Models.ManageViewModels.ManageUserViewModel
+
+@{
+    ViewData["Title"] = "Brisanje korisnika";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<br />
+<h4>@ViewData["Title"].</h4>
+
+<h4>Da li ste sigurni da želite da izbrišete podatak?</h4>
+<hr />
+<div>
+    <input type="hidden" asp-for="Id" />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.UserName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.UserName)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id">
+        <div class="form-actions no-color">
+            <input type="submit" value="Brisanje" class="btn btn-outline-secondary" />
+            <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak korisnika</a>
+        </div>
+    </form>
+</div>
+

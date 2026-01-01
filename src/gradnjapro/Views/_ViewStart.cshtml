@@ -1,0 +1,24 @@
+﻿@*@{
+    Layout = null;
+    }*@
+@{
+    var identity = new System.Security.Principal.GenericIdentity(User.Identity?.Name ?? "Guest");
+    //var identity = new System.Security.Principal.GenericIdentity(User.Identity.Name);
+    //var principal = new GenericPrincipal(identity, new string[0]);
+    //HttpContext.Current.User = principal;
+    //Thread.CurrentPrincipal = principal; 
+
+    var userIdentity = User.Identity.IsAuthenticated;
+    var role = User.IsInRole("SuperAdmin");
+    if ( role && userIdentity) {
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+    else if (User.IsInRole("Korisnik") && userIdentity) {
+        Layout = "~/Views/Shared/_LayoutUser.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+}

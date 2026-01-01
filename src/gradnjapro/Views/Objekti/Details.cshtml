@@ -1,0 +1,49 @@
+﻿@model gradnjapro.Models.Objekat
+
+@{
+    ViewData["Title"] = "Details";
+}
+<br />
+<div class="page">
+    <br />
+    <h4>Detalji o objektima skladišenja</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Naziv)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Naziv)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Tip)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Tip)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Opis)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Opis)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Adresa)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Adresa)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.VrstaCene)
+        </dt>
+        <dd class="col-md-2">
+            @Html.DisplayFor(model => model.VrstaCene)
+        </dd>
+    </dl>
+
+    <div class="btn-group">
+        <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Izmena</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak objekata</a>
+    </div>
+</div>

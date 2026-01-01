@@ -1,0 +1,52 @@
+﻿@model gradnjapro.Models.RecepturaViewModels.RecepturaStavkeViewModel
+
+@{
+    ViewData["Title"] = "Final";
+}
+
+<br />
+<h3>Zatvaranje dokumenta</h3>
+
+<h4>Da li ste sigurni da želite da zatvorite ovaj dokument? Nakon zatvaranja dokument se ne može menjati!</h4>
+<hr />
+<div>
+
+        <dl class="row">
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.RecepturaView.ProizvodId)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.RecepturaView.Naziv)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.RecepturaView.DateDoc)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.RecepturaView.DateDoc)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.RecepturaView.Opis)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.RecepturaView.Opis)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.RecepturaView.Status)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.RecepturaView.Status)
+            </dd>
+            <dt class="col-md-2">
+                @Html.DisplayNameFor(model => model.RecepturaView.UserId)
+            </dt>
+            <dd class="col-md-10">
+                @Html.DisplayFor(model => model.RecepturaView.ApplicationUser.UserName)
+            </dd>
+        </dl>
+
+    <form asp-action="Final">
+        <input type="hidden" asp-for="@Model.RecepturaView.Id" />
+        <input type="submit" value="Zatvori" class="btn btn-danger" />
+        <a asp-action="Edit" asp-route-id="@Model.RecepturaView.Id" class="btn btn-outline-secondary">Povratak na dokument</a>
+    </form>
+</div>

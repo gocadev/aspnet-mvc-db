@@ -1,0 +1,42 @@
+﻿@model gradnjapro.Models.Tarife
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<br />
+
+<h4>Detalji poreskih stopa, tarifa, akciza</h4>
+<hr />
+<div class="col">
+    <dl class="row">
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Naziv)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Naziv)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Tip)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Tip)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.Stopa)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.Stopa)
+        </dd>
+        <dt class="col-md-2">
+            @Html.DisplayNameFor(model => model.DateCreated)
+        </dt>
+        <dd class="col-md-10">
+            @Html.DisplayFor(model => model.DateCreated)
+        </dd>
+    </dl>
+</div>
+<div class="btn-group">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Izmena</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak</a>
+</div>

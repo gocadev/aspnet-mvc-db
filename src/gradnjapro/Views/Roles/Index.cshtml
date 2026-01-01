@@ -1,0 +1,51 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityRole>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_LayoutAdmin";
+}
+<br/>
+<h4>Spisak dozvola/pravila pristupa</h4>
+<hr />
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Dodaj</a>
+</p>
+<form asp-action="Index" asp-controller="Roles">
+    <table class="table" role="grid">
+        <thead class="thead-custom">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.NormalizedName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ConcurrencyStamp)
+                    </th>*@
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    @*<td>
+                            @Html.DisplayFor(modelItem => item.NormalizedName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ConcurrencyStamp)
+                        </td>*@
+                    <td class="btn-group">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">Izmena</a> 
+                        @*<a asp-action="Details" asp-route-id="@item.Id">Details</a> |*@
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-secondary">Brisanje</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </form>

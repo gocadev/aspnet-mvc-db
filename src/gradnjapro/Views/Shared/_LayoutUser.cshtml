@@ -1,0 +1,152 @@
+﻿@using Microsoft.AspNetCore.Localization
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using System.Security.Claims
+
+@{
+    var requestCultureFeature = Context.Features.Get<IRequestCultureFeature>();
+    var requestCulture = requestCultureFeature.RequestCulture;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - gradnjapro</title>
+
+    <environment names="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/lib/font-awesome/css/all.css" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+    </environment>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/print.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-custom border-bottom box-shadow mb-3 fixed-top">
+        <div class="container">
+            <p class="site-title">
+                <a href="@Url.Action("Index", "Home")">
+                 @*    <img src="~/img/Logo-Change.png" alt="logo" /> *@
+                </a>
+            </p>
+            @*<a class="navbar-brand" asp-area="" asp-controller="Menu" asp-action="Index">gradnjapro</a>*@
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                <partial name="_LoginPartial" />
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="dropdown">
+                        <a class="dropdown-toggle nav-link text-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" href="#">
+                            Evidencije
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                                <a class="dropdown-item" asp-controller="VrstaZaliha" asp-action="Index">Vrsta zaliha</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Zalihe" asp-action="Index">Zalihe</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="VrsteDokumenta" asp-action="Index">Vrste dokumenta</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Objekti" asp-action="Index">Objekti skladištenja</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Partners" asp-action="Index">Partneri</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Vozila" asp-action="Index">Vozila</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Vozači" asp-action="Index">Vozači</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a class="dropdown-toggle nav-link text-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" href="#">
+                            Dokumenti
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                                <a class="dropdown-item" asp-controller="DokumentStavke" asp-action="Index">Dokumenti</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="DokumentStavke" asp-action="IndexStanje">Početno stanje</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Recepture" asp-action="Index">Recepture</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="ProizvodniNalog" asp-action="Index">Proizvodni nalozi</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a class="dropdown-toggle nav-link text-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" href="#">
+                            Izveštaji
+                            <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                                <a class="dropdown-item" asp-controller="DokumentStavke" asp-action="PromeneZaliheView">Promet zaliha</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="ObjekatZalihe" asp-action="Index">Stanje zaliha</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Izvestaji" asp-action="Prijem">Primljeni materijali</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Izvestaji" asp-action="Otprema">Otprema materijala</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Izvestaji" asp-action="OtpremaKupci">Otprema za kupce</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Izvestaji" asp-action="OtpremaPrevoznici">Otprema za prevonike</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                </ul>
+</div>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="padding-top:40px;">
+        <partial name="_CookieConsentPartial" />
+        <main role="main" class="pb-3" style="padding-top:40px;" >
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            <p>&copy; 2019 - gradnjapro</p>
+        </div>
+    </footer>
+    <environment names="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+        <script src="~/lib/font-awesome/js/all.js"></script>
+    </environment>
+    <environment exclude="Development">
+
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/lib/font-awesome/js/all.min.js"></script>
+    </environment>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

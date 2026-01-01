@@ -1,0 +1,12 @@
+﻿@model CustomErrorViewModel
+@{
+    ViewData["Title"] = "CustomError";
+}
+
+<br />
+<h4>@ViewBag.ErrorMessage</h4>
+<hr />
+@{ string a = @ViewBag.returnUrl;
+        string c = @ViewBag.controller; }
+<a asp-action=@a asp-controller="@c" asp-route-returnUrl="@a" asp-route-controller="@c" class="btn btn-outline-secondary">Povratak na početnu stranicu</a>
+    @*@Html.ActionLink("Povratak na stranicu ", a, c, new { @class="btn btn-outline-secondary"})*@

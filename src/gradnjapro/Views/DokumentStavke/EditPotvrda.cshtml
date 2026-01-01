@@ -1,0 +1,225 @@
+﻿@model gradnjapro.Models.DokumentViewModels.DokumentStavkeViewModel
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Potvrda prijema/otpreme zaliha";
+    var prikazi = Model.DokumentView.Status == StatusDokumenta.Zatvoren;
+    var user = await UserManager.GetUserAsync(User);
+}
+
+
+<br />
+<h4>@ViewData["Title"].</h4>
+<hr />
+<div class="col">
+    <div class="col-auto">
+        <form asp-action="EditPotvrda" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input asp-for="@Model.DokumentView.Id" type="hidden" />
+            <div class="form-row">
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.DateCreated" class="control-label"></label>
+                    <label asp-for="@Model.DokumentView.DateCreated" class="control-label text-info">@Model.DokumentView.DateCreated.ToString("dd/MM/yyyy")</label>
+                    <input asp-for="@Model.DokumentView.DateCreated" class="form-control" type="hidden" value="@DateTime.Today.ToString("dd/MM/yyyy")" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.DateUpdated" class="control-label"></label>
+                    <label asp-for="@Model.DokumentView.DateUpdated" class="control-label text-info">@DateTime.Today.ToString("dd/MM/yyyy")</label>
+                    <input asp-for="@Model.DokumentView.DateUpdated" class="form-control" type="hidden" value="@DateTime.Today.ToString("dd/MM/yyyy")" />
+                </div>
+                <div class="col-md-4">
+                    <input asp-for="@Model.DokumentView.UserId" class="form-control" type="hidden" value="@Model.DokumentView.UserId" />
+                    <label asp-for="@Model.DokumentView.UserId" class="control-label"></label>
+                    <label asp-for="@Model.DokumentView.UserId" class="control-label text-info">@Model.DokumentView.ApplicationUser.FirstName</label>
+                    <label asp-for="@Model.DokumentView.UserId" class="control-label text-info">@Model.DokumentView.ApplicationUser.LastName</label>
+                </div>
+            </div>
+            <hr />
+            <div class="form-row">
+                <div class="col-md-3">
+                    <label asp-for="@Model.DokumentView.VrstaDokumentaId" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.VrstaDokumentaId" asp-items="ViewBag.VrstaDokumentaId" class="form-control"></select>
+                    <span asp-validation-for="@Model.DokumentView.VrstaDokumentaId" class="text-danger"></span>
+                </div>
+                <div class="col-md-1">
+                    <label asp-for="@Model.DokumentView.Id" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.Id" type="text" class="form-control" disabled="@prikazi" />
+                    <span asp-validation-for="@Model.DokumentView.Id" class="text-danger"></span>
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="@Model.DokumentView.DateDoc" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.DateDoc" type="text" class="form-control datepicker" id="datum" disabled="@prikazi" />
+                    <span asp-validation-for="@Model.DokumentView.DateDoc" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.VrstaVezniDokumentId" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.VrstaVezniDokumentId" asp-items="ViewBag.VrstaDokumentaId" class="form-control" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.VrstaVezniDokumentId" class="text-danger"></span>
+                </div>
+                <div class="col-md-1">
+                    <label asp-for="@Model.DokumentView.VezniDokumentId" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.VezniDokumentId" type="text" class="form-control" disabled="@prikazi" />
+                    <span asp-validation-for="@Model.DokumentView.VrstaDokumentaId" class="text-danger"></span>
+                </div>
+
+            </div>
+            <div class="form-row">
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.Opis" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.Opis" class="form-control" />
+                    <span asp-validation-for="@Model.DokumentView.Opis" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.Status" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.Status" asp-items="Html.GetEnumSelectList<StatusDokumenta>()" class="form-control" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.Status" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.ObjekatId" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.ObjekatId" asp-items="ViewBag.ObjekatId" class="form-control" id="idobjekat" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.ObjekatId" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.PartnerId" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.PartnerId" asp-items="ViewBag.PartnerId" class="form-control" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.PartnerId" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.DokumentView.PrevoznikId" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.PrevoznikId" asp-items="ViewBag.PrevoznikId" class="form-control" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.PartnerId" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-3">
+                    <input asp-for="@Model.DokumentView.KorisnikId" class="form-control" type="hidden" value="@ViewBag.KorisnikId" />
+                    <label asp-for="@Model.DokumentView.KorisnikId" class="control-label"></label>
+                    <label asp-for="@Model.DokumentView.KorisnikId" class="control-label text-info">@user.FirstName</label>
+                    <label asp-for="@Model.DokumentView.KorisnikId" class="control-label text-info">@user.LastName</label>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="@Model.DokumentView.Validacija" class="control-label"></label>
+                    <select asp-for="@Model.DokumentView.Validacija" asp-items="Html.GetEnumSelectList<StatusPotvrde>()" class="form-control" disabled="@prikazi"></select>
+                    <span asp-validation-for="@Model.DokumentView.Validacija" class="text-danger"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="@Model.DokumentView.DateValidated" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.DateValidated" value="@DateTime.Today.ToString("dd/MM/yyyy")" type="text" class="form-control" id="datumvalid" disabled />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="@Model.DokumentView.Napomena" class="control-label"></label>
+                    <input asp-for="@Model.DokumentView.Napomena" class="form-control" disabled="@prikazi" />
+                    <span asp-validation-for="@Model.DokumentView.Napomena" class="text-danger"></span>
+                </div>
+            </div>
+            <br />
+            <div>
+
+                <table class="table table-responsive table-bordered" role="grid">
+                    <thead class="thead-custom">
+                        <tr>
+                            <th hidden>
+
+                            </th>
+                            <th class="tbcol-1 last">
+                                <label asp-for="@Model.DokumentStavke[0].Stavka" class="control-label"></label>
+                            </th>
+                            <th class="tbcol-2 last">
+                                <label asp-for="@Model.DokumentStavke[0].ZaliheId" class="control-label"></label>
+                            </th>
+                            <th class="tbcol-1 last">
+                                <label asp-for="@Model.DokumentStavke[0].Marka" class="control-label"></label>
+                            </th>
+                            <th class="tbcol-3 last">
+                                <label asp-for="@Model.DokumentStavke[0].Kolicina" class="control-label"></label>
+                            </th>
+                            <th class="tbcol-1 last">
+                                <label asp-for="@Model.DokumentStavke[0].JedMere" class="control-label"></label>
+                            </th>
+                            <th class="tbcol-1 last">
+                                <label asp-for="@Model.DokumentStavke[0].Cena" class="control-label"></label>
+                            </th>
+
+                            <th class="tbcol-1 last">
+                                <label asp-for="@Model.DokumentStavke[0].Vrednost" class="control-label"></label>
+                            </th>
+                            <th hidden>
+
+                            </th>
+                            <th>
+
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{var n = Model.DokumentStavke.Count;
+                            for (int i = 0; i < n; i++)
+                            {
+                                <tr>
+                                    <td hidden>
+                                        <input asp-for="@Model.DokumentStavke[i].Id" type="hidden" />
+                                    </td>
+                                    <td class="tdbcol-1 last">
+                                        <input asp-for="@Model.DokumentStavke[i].Stavka" class="form-control" type="text" disabled="@prikazi" />
+                                    </td>
+                                    <td class="tdbcol-2 last">
+                                        <select asp-for="@Model.DokumentStavke[i].ZaliheId" class="form-control" id="@("idzalihe"+i)" asp-items="ViewBag.ZaliheId" disabled="@prikazi" onchange="changeDokumentStavke(@i)"></select>
+                                        <span asp-validation-for="@Model.DokumentStavke[i].ZaliheId" class="text-danger"></span>
+                                    </td>
+                                    <td class="tdbcol-1 last">
+                                        <input asp-for="@Model.DokumentStavke[i].Marka" class="form-control" id="@("idtip"+i)" disabled />
+                                        <span asp-validation-for="@Model.DokumentStavke[i].Marka" class="text-danger"></span>
+                                    </td>
+                                    <td class="tdbcol-3 last">
+                                        <input asp-for="@Model.DokumentStavke[i].Kolicina" class="form-control text-right" id="@("idkolicina"+i)" disabled="@prikazi" />
+                                        <span asp-validation-for="@Model.DokumentStavke[i].Kolicina" class="text-danger"></span>
+                                    </td>
+                                    <td class="tdbcol-1 last">
+                                        <input asp-for="@Model.DokumentStavke[i].JedMere" class="form-control" id="@("idjedmere"+i)" disabled="@prikazi" />
+                                        <span asp-validation-for="@Model.DokumentStavke[i].JedMere" class="text-danger"></span>
+                                    </td>
+                                    <td class="tdbcol-1 last">
+                                        <input asp-for="@Model.DokumentStavke[i].Cena" class="form-control text-right" id="@("idcena"+i)" disabled="@prikazi" />
+                                        <span asp-validation-for="@Model.DokumentStavke[i].Cena" class="text-danger"></span>
+                                    </td>
+                                    <td class="tdbcol-1 last">
+                                        <input asp-for="@Model.DokumentStavke[i].Vrednost" class="form-control text-right" id="@("idvrednost"+i)" disabled="@prikazi" />
+                                        <span asp-validation-for="@Model.DokumentStavke[i].Vrednost" class="text-danger"></span>
+                                    </td>
+                                    <td hidden>
+                                        <input asp-for="@Model.DokumentStavke[i].DokumentId" type="hidden" />
+                                    </td>
+                                    <td>
+                                        <a asp-action="CreateItem" asp-route-id="@Model.DokumentView.Id" asp-route-objekatId="@Model.DokumentView.ObjekatId" class="btn btn-outline-secondary"><i class="fa fa-plus" title="dodaj stavku"></i></a>
+                                        <button type="submit" asp-action="DeleteItem" asp-route-id="@Model.DokumentStavke[i].Id" disabled="@prikazi" class="btn btn-danger"><i class="fa fa-trash" title="obriši stavku"></i></button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.DokumentView.Status != StatusDokumenta.Zatvoren)
+            {
+                <div>
+                    <input type="submit" value="Sačuvaj" class="btn btn-primary" />
+                </div>
+            }
+
+        </form>
+
+        <div class="btn btn-group">
+            @if (Model.DokumentView.Status != StatusDokumenta.Zatvoren)
+            {
+
+                <a asp-action="Index" class="btn btn-outline-secondary">Povratak na spisak dokumenata</a>
+            }
+            else
+            {
+                <a asp-action="Index" class="btn btn-outline-info">Dokument je zatvoren i ne može se menjati!</a>
+            }
+        </div>
+    </div>
+</div>

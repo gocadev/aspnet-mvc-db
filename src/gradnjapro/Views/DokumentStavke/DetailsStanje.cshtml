@@ -1,0 +1,72 @@
+﻿@model gradnjapro.Models.DokumentViewModels.DokumentStanjeViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+<br />
+<h4>@Html.DisplayFor(model => model.DokumentStanje.VrstaDokumenta.Naziv)&nbsp;&nbsp;&nbsp;&nbsp;broj:@Model.DokumentStanje.Id&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;datum:@Html.DisplayFor(model => model.DokumentStanje.DateDoc)</h4>
+<hr />
+<div id="idprint" class="col page">
+        <div class="row">
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.DateCreated)
+                @Html.DisplayFor(model => model.DokumentStanje.DateCreated)
+            </div>
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.DateUpdated)
+                @Html.DisplayFor(model => model.DokumentStanje.DateUpdated)
+            </div>
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.UserId)
+                @Html.DisplayFor(model => model.DokumentStanje.ApplicationUser.FirstName) &nbsp;
+                @Html.DisplayFor(model => model.DokumentStanje.ApplicationUser.LastName)
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.Opis)
+                @Html.DisplayFor(model => model.DokumentStanje.Opis)
+            </div>
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.ObjekatId)
+                @Html.DisplayFor(model => model.DokumentStanje.Objekat.Naziv)
+            </div>
+            <div class="col-md-4 border">
+                @Html.DisplayNameFor(model => model.DokumentStanje.Status)
+                @Html.DisplayFor(model => model.DokumentStanje.Status)
+            </div>
+        </div>
+    <br />
+    <div class="row">
+        <table class="table table-bordered" role="grid">
+            <thead class="thead-custom">
+                <tr>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].Stavka)</th>
+                    <th class="tdcol-2 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].ZaliheId)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].Marka)</th>
+                    <th class="tdcol-3 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].Kolicina)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].Cena)</th>
+                    <th class="tdcol-1 last">@Html.DisplayNameFor(model => model.DokumentStavkeView[0].Vrednost)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.DokumentStavkeView)
+                {
+                    <tr>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Stavka)</td>
+                        <td class="tdcol-2 last">@Html.DisplayFor(model => item.Zalihe.Naziv)</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Zalihe.Marka)</td>
+                        <td class="tdcol-3 last">@Html.DisplayFor(model => item.Kolicina, new { @class = "text-right" })</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Cena, new { @class = "text-right" })</td>
+                        <td class="tdcol-1 last">@Html.DisplayFor(model => item.Vrednost, new { @class = "text-right" })</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="btn-group">
+    <a onclick="printResult()" class="btn btn-outline-secondary">Štampa</a>
+    <a asp-action="EditStanje" asp-route-id="@Model.DokumentStanje.Id" class="btn btn-outline-secondary">Izmena</a>
+    <a asp-action="IndexStanje" class="btn btn-outline-secondary">Povratak na spisak početnih stanja</a>
+</div>

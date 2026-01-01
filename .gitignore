@@ -1,0 +1,66 @@
+## Build folders
+bin/
+obj/
+out/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio
+.vs/
+*.vcxproj.user
+*.rsuser
+
+## ASP.NET Core
+wwwroot/lib/
+wwwroot/node_modules/
+
+## Logs
+*.log
+logs/
+
+## Configuration files (sensitive)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+
+## SQL / Database
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.db
+
+## Publish output
+publish/
+*.pubxml
+*.publishproj
+
+## Packages
+packages/
+*.nupkg
+*.snupkg
+
+## Node
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+## JetBrains Rider
+.idea/
+
+## OS generated files
+Thumbs.db
+ehthumbs.db
+.DS_Store
+desktop.ini
+
+## Temporary files
+*.tmp
+*.temp
+*.cache
